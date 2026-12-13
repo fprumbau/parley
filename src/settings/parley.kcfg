@@ -154,8 +154,8 @@
       <label>When the synonym instead of the word was entered, does it count as correct?</label>
       <default>true</default>
     </entry>
-    <entry name="PracticeWithoutGrading" type="Bool">
-      <label>Do not change confidence levels during practice.</label>
+    <entry name="LowerGradeOneStepOnError" type="Bool">
+      <label>Lower confidence level one step only on errors instead of full reset.</label>
       <default>false</default>
     </entry>
     <entry name="PracticeImagesEnabled" type="Bool">

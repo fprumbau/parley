@@ -107,6 +107,7 @@ Q_SIGNALS:
     void skipAction();
     /** request to stop practicing */
     void stopPractice();
+    void ignoreErrorAction();
 };
 
 }

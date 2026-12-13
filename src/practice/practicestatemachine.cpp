@@ -38,6 +38,34 @@ PracticeStateMachine::PracticeStateMachine(AbstractFrontend *frontend, ParleyDoc
     connect(m_mode, &AbstractBackendMode::answerWrongRetry, this, &PracticeStateMachine::answerWrongRetry);
     connect(m_mode, &AbstractBackendMode::answerWrongShowSolution, this, &PracticeStateMachine::answerWrongShowSolution);
     connect(m_mode, &AbstractBackendMode::showSolution, this, &PracticeStateMachine::showSolution);
+
+    connect(m_frontend, &AbstractFrontend::ignoreErrorAction, this, &PracticeStateMachine::ignoreError);
+}
+
+void PracticeStateMachine::ignoreError()
+{
+    if (!m_current) {
+        return;
+    }
+
+    qDebug() << "ignoreError called"; // temporär zum Testen
+
+    m_frontend->setResultState(AbstractFrontend::AnswerCorrect);
+    m_frontend->setFeedbackState(AbstractFrontend::AnswerCorrect);
+
+    m_state = SolutionShown;
+    m_frontend->showSolution();
+
+    // Statistik aktualisieren (setzt den Flag auf true)
+    grade_t currentPreGrade = m_mode->currentPreGradeForEntry();
+    grade_t currentGrade = m_mode->currentGradeForEntry();
+    m_current->updateStatisticsRightAnswer(currentPreGrade, currentGrade);
+
+    // Flag *danach* wieder auf false zwingen
+    m_current->setShouldChangeGrades(false);
+
+    // Jetzt die Bewertung abschließen – updateGrades wird übersprungen
+    gradeEntryAndContinue();
 }
 
 void PracticeStateMachine::createPracticeMode()
@@ -236,9 +264,7 @@ void PracticeStateMachine::gradeEntryAndContinue()
     }
 
     if (m_current->shouldChangeGrades()) {
-        if (!Prefs::practiceWithoutGrading()) {
-            m_mode->updateGrades();
-        }
+        m_mode->updateGrades();
         if (m_frontend->resultState() == AbstractFrontend::AnswerCorrect) {
             currentEntryFinished();
         }

@@ -43,6 +43,7 @@ private Q_SLOTS:
     void showSolution();
 
     void gradeEntryAndContinue();
+    void ignoreError();
 
 private:
     /** Set the current word as done, so it will not be repeated */

@@ -70,12 +70,12 @@
        </widget>
       </item>
       <item>
-       <widget class="QCheckBox" name="kcfg_PracticeWithoutGrading">
+       <widget class="QCheckBox" name="kcfg_LowerGradeOneStepOnError">
         <property name="toolTip">
-         <string>Written practice without changing grades, practice date or error counts. Use this to rehearse Thai script before a graded session.</string>
+         <string>Im Fehlerfall den Confidence Level nur um eine Stufe absenken. Use this to rehearse Thai script before a graded session.</string>
         </property>
         <property name="text">
-         <string>Dry run (do not change confidence levels)</string>
+         <string>Bei Fehler nur eine Stufe absenken</string>
         </property>
       </widget>
      </item>

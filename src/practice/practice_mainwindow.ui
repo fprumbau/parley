@@ -145,6 +145,19 @@
          </layout>
         </widget>
        </item>
+<item>
+ <widget class="QPushButton" name="ignoreErrorButton">
+  <property name="text">
+   <string>Ignore Error</string>
+  </property>
+  <property name="toolTip">
+   <string>Do not change the confidence level for this answer</string>
+  </property>
+  <property name="enabled">
+   <bool>false</bool>
+  </property>
+ </widget>
+</item>
        <item>
         <spacer name="verticalSpacer_5">
          <property name="orientation">
