@@ -81,9 +81,6 @@ public Q_SLOTS:
 protected:
     bool eventFilter(QObject *object, QEvent *event) override;
 
-Q_SIGNALS:
-    void ignoreErrorAction();
-
 private Q_SLOTS:
     void ignoreErrorButtonClicked();
     void countAsCorrectButtonClicked();

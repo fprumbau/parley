@@ -308,7 +308,7 @@ void GuiFrontend::setFeedbackState(ResultState feedbackState)
 
 void GuiFrontend::ignoreErrorButtonClicked()
 {
-    // Signal an den State Machine, dass für diesen Eintrag keine Notenänderung stattfinden soll
+    qDebug() << "button clicked";
     Q_EMIT ignoreErrorAction();
 }
 
