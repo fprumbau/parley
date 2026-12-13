@@ -48,21 +48,23 @@ void PracticeStateMachine::ignoreError()
         return;
     }
 
-    // Lösung zeigen und als richtig markieren
+    qDebug() << "ignoreError called"; // temporär zum Testen
+
     m_frontend->setResultState(AbstractFrontend::AnswerCorrect);
     m_frontend->setFeedbackState(AbstractFrontend::AnswerCorrect);
+
     m_state = SolutionShown;
     m_frontend->showSolution();
 
-    // Statistik aktualisieren (optional), aber Note schützen
+    // Statistik aktualisieren (setzt den Flag auf true)
     grade_t currentPreGrade = m_mode->currentPreGradeForEntry();
     grade_t currentGrade = m_mode->currentGradeForEntry();
     m_current->updateStatisticsRightAnswer(currentPreGrade, currentGrade);
 
-    // Flag *nach* dem Statistik-Update wieder zurücksetzen
+    // Flag *danach* wieder auf false zwingen
     m_current->setShouldChangeGrades(false);
 
-    // Jetzt gradeEntryAndContinue aufrufen – updateGrades wird übersprungen
+    // Jetzt die Bewertung abschließen – updateGrades wird übersprungen
     gradeEntryAndContinue();
 }
 
