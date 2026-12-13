@@ -40,6 +40,15 @@ PracticeStateMachine::PracticeStateMachine(AbstractFrontend *frontend, ParleyDoc
     connect(m_mode, &AbstractBackendMode::showSolution, this, &PracticeStateMachine::showSolution);
 }
 
+void PracticeStateMachine::ignoreError()
+{
+    if (m_current) {
+        m_current->setShouldChangeGrades(false);
+    }
+    // Optional: result state auf Correct setzen oder einfach fortfahren
+    gradeEntryAndContinue();
+}
+
 void PracticeStateMachine::createPracticeMode()
 {
     switch (Prefs::practiceMode()) {
@@ -236,9 +245,7 @@ void PracticeStateMachine::gradeEntryAndContinue()
     }
 
     if (m_current->shouldChangeGrades()) {
-        if (!Prefs::practiceWithoutGrading()) {
-            m_mode->updateGrades();
-        }
+        m_mode->updateGrades();
         if (m_frontend->resultState() == AbstractFrontend::AnswerCorrect) {
             currentEntryFinished();
         }

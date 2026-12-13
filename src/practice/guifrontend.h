@@ -65,6 +65,7 @@ public:
     void setSynonym(const QString &entry) override;
 
 public Q_SLOTS:
+    void ignoreErrorButtonClicked() override;
     void setMode(Practice::AbstractFrontend::Mode mode) override;
     void showQuestion() override;
     void showSolution() override;

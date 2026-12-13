@@ -48,6 +48,7 @@ private:
     /** Set the current word as done, so it will not be repeated */
     void currentEntryFinished();
     void createPracticeMode();
+    void ignoreError();
     void updateFrontend();
 
     enum State { NotAnswered, AnswerWasWrong, SolutionShown };

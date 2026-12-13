@@ -28,6 +28,11 @@ void TestEntry::setLanguageFrom(int from)
     m_languageFrom = from;
 }
 
+void TestEntry::setShouldChangeGrades(bool change)
+{
+    m_shouldChangeGrades = change;
+}
+
 void TestEntry::setLanguageTo(int to)
 {
     m_languageTo = to;

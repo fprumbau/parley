@@ -51,6 +51,8 @@ GuiFrontend::GuiFrontend(QWidget *parent)
     connect(m_ui->countAsCorrectButton, &QPushButton::clicked, this, &GuiFrontend::countAsCorrectButtonClicked);
     connect(m_ui->countAsWrongButton, &QPushButton::clicked, this, &GuiFrontend::countAsWrongButtonClicked);
 
+    connect(m_ui->ignoreErrorButton, &QPushButton::clicked, this, &GuiFrontend::ignoreErrorButtonClicked);
+
     m_ui->centralPracticeWidget->installEventFilter(this);
     m_ui->imageWidget->installEventFilter(this);
     m_ui->rightContainer->installEventFilter(this);
@@ -138,6 +140,7 @@ void GuiFrontend::showQuestion()
 {
     m_ui->answerLaterButton->setEnabled(true);
     m_ui->hintButton->setEnabled(Prefs::showHints());
+    m_ui->ignoreErrorButton->setEnabled(false);
     QTimer::singleShot(0, m_ui->continueButton, SLOT(setFocus()));
     m_modeWidget->showQuestion();
     setImage(m_questionImage);
@@ -300,6 +303,17 @@ void GuiFrontend::setFeedbackState(ResultState feedbackState)
 {
     m_feedbackState = feedbackState;
     m_modeWidget->setFeedbackState(feedbackState);
+    if (feedbackState == AnswerWrong) {
+        m_ui->ignoreErrorButton->setEnabled(true);
+    } else {
+        m_ui->ignoreErrorButton->setEnabled(false);
+    }
+}
+
+void GuiFrontend::ignoreErrorButtonClicked()
+{
+    // Signal an den State Machine, dass für diesen Eintrag keine Notenänderung stattfinden soll
+    Q_EMIT ignoreErrorAction();
 }
 
 void GuiFrontend::setResultState(ResultState resultState)

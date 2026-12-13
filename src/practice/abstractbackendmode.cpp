@@ -92,10 +92,21 @@ void Practice::AbstractBackendMode::updateGrade(KEduVocText &text, bool isCorrec
             }
         }
     } else {
-        // If the answer was wrong, reset the grade, pregrade to 0, 1.
-        text.setPreGrade(KV_LEV1_GRADE);
-        text.setGrade(KV_NORM_GRADE);
-        text.incBadCount();
+        // Wrong answer
+        if (Prefs::lowerGradeOneStepOnError()) {
+            if (text.grade() > KV_NORM_GRADE) {
+                text.setGrade(text.grade() - 1);
+            } else if (text.preGrade() > KV_NORM_GRADE) {
+                text.setPreGrade(text.preGrade() - 1);
+            }
+            // else stay at 0
+            text.incBadCount();
+        } else {
+            // original full reset
+            text.setPreGrade(KV_LEV1_GRADE);
+            text.setGrade(KV_NORM_GRADE);
+            text.incBadCount();
+        }
     }
 
     // qDebug() << "new pregrade, grade: " << text.preGrade() << text.grade();
