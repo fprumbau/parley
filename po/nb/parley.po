@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: parley\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-07-11 00:39+0000\n"
+"POT-Creation-Date: 2026-10-26 00:45+0000\n"
 "PO-Revision-Date: 2013-11-26 10:47+0100\n"
 "Last-Translator: Bjørn Steensrud <bjornst@skogkatt.homelinux.org>\n"
 "Language-Team: Norwegian Bokmål <l10n-no@nuug.no>\n"
@@ -1176,7 +1176,7 @@ msgstr "Ordlistekolonner …"
 #: src/editor/vocabularyview.cpp:141
 #, kde-format
 msgid "Toggle display of individual vocabulary columns"
-msgstr "Slår av/på visning av hver kolonne i ordlista"
+msgstr "Slår på/av visning av hver kolonne i ordlista"
 
 #: src/editor/vocabularyview.cpp:253
 #, kde-format
@@ -1707,7 +1707,7 @@ msgstr "V&is søk"
 #: src/parleyactions.cpp:221
 #, kde-format
 msgid "Toggle display of the search bar"
-msgstr "Slår av/på visning av søkelinja"
+msgstr "Slår på/av visning av søkelinja"
 
 #: src/parleydocument.cpp:123 src/parleydocument.cpp:579
 #, kde-format
@@ -3831,7 +3831,7 @@ msgstr ""
 #: src/settings/parley.kcfg:201
 #, kde-format
 msgid "Toggle display of the search bar."
-msgstr "Slår av/på visning av søkelinja."
+msgstr "Slår på/av visning av søkelinja."
 
 #. i18n: ectx: label, entry (ShowSublessonentries), group (Appearance)
 #: src/settings/parley.kcfg:206
@@ -4116,6 +4116,14 @@ msgstr ""
 #: src/settings/translationshellpage.ui:18
 #, kde-format
 msgid "Translation Shell Integration"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: src/settings/translationshellpage.ui:36
+#, kde-format
+msgid ""
+"Parley provides access to translation webservices via utilizing the "
+"\"translate-shell\" tool."
 msgstr ""
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)

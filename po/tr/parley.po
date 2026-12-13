@@ -2,7 +2,7 @@
 # translation of kvoctrain.po to
 # Copyright (C) 2003, 2004, 2005, 2007 Free Software Foundation, Inc.
 #
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2025, 2026 Emir SARI <emir_sari@icloud.com>
+# SPDX-FileCopyrightText: 2022-2026 Emir SARI <emir_sari@icloud.com>
 # Ömer Fadıl USTA <omer_fad@hotmail.com>, 2002.
 # Görkem Çetin <gorkem@kde.org>, 2003, 2004.
 # Engin Çağatay <engincagatay@yahoo.com>, 2004, 2005, 2007.
@@ -18,8 +18,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: parley\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-07-11 00:39+0000\n"
-"PO-Revision-Date: 2026-05-02 19:42+0300\n"
+"POT-Creation-Date: 2026-10-26 00:45+0000\n"
+"PO-Revision-Date: 2026-11-23 18:16+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -27,13 +27,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.08.2\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
 msgstr ""
-"Serdar SOYTETİR, Engin Çağatay, Renan Çakırerk, Ayhan YALÇINSOY, Emir SARI"
+"Serdar SOYTETİR, Engin ÇAĞATAY, Renan ÇAKIRERK, Ayhan YALÇINSOY, Emir SARI"
 
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
@@ -895,7 +895,7 @@ msgstr "LaTeX kodu:"
 #: src/settings/kgametheme/kgamethemeselector.ui:52
 #, kde-format
 msgid "Preview"
-msgstr "Önizleme"
+msgstr "Ön izleme"
 
 #. i18n: ectx: property (text), widget (QCheckBox, mathModeCheckBox)
 #: src/editor/latexwidget.ui:57
@@ -1268,7 +1268,7 @@ msgctxt ""
 "Let the user select what grammatical meaning is connected to a word type "
 "(nouns have gender, verbs conjugations etc)"
 msgid "Grammar"
-msgstr "Dilbilgisi"
+msgstr "Dil Bilgisi"
 
 #: src/editor/wordtypeview.cpp:58
 #, kde-format
@@ -1654,7 +1654,7 @@ msgstr "Dil&ler…"
 msgid ""
 "Edit which languages are in the collection and their grammar properties."
 msgstr ""
-"Hangi dillerin koleksiyonda olduğunu ve dilbilgisi özelliklerini düzenleyin."
+"Hangi dillerin koleksiyonda olduğunu ve dil bilgisi özelliklerini düzenleyin."
 
 #: src/parleyactions.cpp:151
 #, kde-format
@@ -2371,7 +2371,7 @@ msgid ""
 "associated directly with the current word. With this option enabled any "
 "synonym is accepted."
 msgstr ""
-"Öntanımlı olarak mevcut sözcükle ilişkili bir eşanlamlı sözcük girinceye "
+"Varsayılan olarak mevcut sözcükle ilişkili bir eşanlamlı sözcük girinceye "
 "kadar size eşanlamlılar sorulur. Bu seçenek etkinleştirildiğinde herhangi "
 "bir eşanlamlı kabul edilir."
 
@@ -3094,14 +3094,14 @@ msgstr "&İkinci dil:"
 #: src/settings/documentproperties.ui:311
 #, kde-format
 msgid "&Setup grammar details"
-msgstr "&Dilbilgisi ayrıntılarını ayarla"
+msgstr "&Dil bilgisi ayrıntılarını ayarla"
 
 #. i18n: ectx: property (text), widget (QCheckBox, downloadGrammarCheckBox)
 #: src/settings/documentproperties.ui:321
 #, kde-format
 msgctxt "Attept to download grammar properties for the selected languages"
 msgid "Download grammar"
-msgstr "Dilbilgisi indir"
+msgstr "Dil bilgisi indir"
 
 #. i18n: ectx: label, entry (ConjugationTenses), group (Document $(fileurl))
 #. i18n: ectx: whatsthis, entry (ConjugationTenses), group (Document $(fileurl))
@@ -3402,7 +3402,7 @@ msgstr "Klavye yerleşimi:"
 #: src/settings/languagepropertiespage.ui:75
 #, kde-format
 msgid "&Download grammar"
-msgstr "&Dilbilgisi indir"
+msgstr "&Dil bilgisi indir"
 
 #. i18n: ectx: property (text), widget (QLabel, spellcheckerLabel)
 #: src/settings/languagepropertiespage.ui:88
@@ -3420,13 +3420,13 @@ msgstr "Dil:"
 #: src/settings/languagepropertiespage.ui:117
 #, kde-format
 msgid "Font (practice):"
-msgstr "Yazıtipi (alıştırma):"
+msgstr "Yazı tipi (alıştırma):"
 
 #. i18n: ectx: property (text), widget (QLabel, fontLabel_3)
 #: src/settings/languagepropertiespage.ui:127
 #, kde-format
 msgid "Font (editor):"
-msgstr "Yazıtipi (düzenleyici):"
+msgstr "Yazı tipi (düzenleyici):"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_2)
 #: src/settings/languagepropertiespage.ui:141
@@ -3577,13 +3577,13 @@ msgstr "Bu dil için yazım denetleyicisi"
 #: src/settings/languagesettings.kcfg:32
 #, kde-format
 msgid "The font used during practice"
-msgstr "Alıştırma boyunca kullanılan yazıtipi"
+msgstr "Alıştırma boyunca kullanılan yazı tipi"
 
 #. i18n: ectx: label, entry (EditorFont), group (Locale $(locale))
 #: src/settings/languagesettings.kcfg:36
 #, kde-format
 msgid "The font used in the editor"
-msgstr "Düzenleyicide kullanılan yazıtipi"
+msgstr "Düzenleyicide kullanılan yazı tipi"
 
 #. i18n: ectx: property (text), widget (QPushButton, cleanUpButton)
 #: src/settings/optionlistform.ui:124
@@ -3617,7 +3617,7 @@ msgstr ""
 #, kde-format
 msgid "This sets the separator used when copying/pasting text, default is Tab"
 msgstr ""
-"Metni kopyalarken/yapıştırırken kullanılacak ayırıcıyı ayarlar; öntanımlı "
+"Metni kopyalarken/yapıştırırken kullanılacak ayırıcıyı ayarlar; varsayılan "
 "olarak Sekme düğmesidir"
 
 #. i18n: ectx: label, entry (EntriesPerLesson), group (General)
@@ -3926,13 +3926,13 @@ msgstr "Ana pencerenin nasıl bölündüğü."
 #: src/settings/parley.kcfg:235
 #, kde-format
 msgid "The font used in the vocabulary table"
-msgstr "Söz dağarcığı tablosunda kullanılan yazıtipi"
+msgstr "Söz dağarcığı tablosunda kullanılan yazı tipi"
 
 #. i18n: ectx: label, entry (IPAFont), group (Appearance)
 #: src/settings/parley.kcfg:239
 #, kde-format
 msgid "The font used for phonetics"
-msgstr "Fonetikler için kullanılacak yazıtipi"
+msgstr "Fonetikler için kullanılacak yazı tipi"
 
 #. i18n: ectx: label, entry (CurrentCol), group (Appearance)
 #: src/settings/parley.kcfg:243
@@ -4121,7 +4121,7 @@ msgstr "İndirilen söz dağarcığını başlatmak için kullanılan komut"
 #: src/settings/parley.kcfg:395
 #, kde-format
 msgid "The folder where downloaded vocabularies are saved by default"
-msgstr "İndirilen söz dağarcıklarının öntanımlı olarak kaydedileceği klasör"
+msgstr "İndirilen söz dağarcıklarının varsayılan olarak kaydedileceği klasör"
 
 #: src/settings/parleyprefs.cpp:24
 #, kde-format
@@ -4180,6 +4180,16 @@ msgstr "Hata"
 msgid "Translation Shell Integration"
 msgstr "Çeviri Kabuğu Tümleşimi"
 
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: src/settings/translationshellpage.ui:36
+#, kde-format
+msgid ""
+"Parley provides access to translation webservices via utilizing the "
+"\"translate-shell\" tool."
+msgstr ""
+"Parley, “translate-shell” aracından yararlanarak çeviri web hizmetlerine "
+"erişim sağlar."
+
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
 #: src/settings/translationshellpage.ui:52
 #, kde-format
@@ -4221,14 +4231,14 @@ msgid ""
 "Specify which font to use for displaying pronunciations using phonetic "
 "symbols."
 msgstr ""
-"Fonetik simgeler kullanılarak sesletimlerin gösterileceği yazıtipini "
+"Fonetik simgeler kullanılarak sesletimlerin gösterileceği yazı tipini "
 "belirleyin."
 
 #. i18n: ectx: property (text), widget (QLabel, IPAFontLabel)
 #: src/settings/viewoptionsbase.ui:48
 #, kde-format
 msgid "&Pronunciation symbols font:"
-msgstr "&Sesletim simgeleri yazıtipi:"
+msgstr "&Sesletim simgeleri yazı tipi:"
 
 #. i18n: ectx: property (text), widget (QLabel, gradeColorLabel)
 #: src/settings/viewoptionsbase.ui:77
