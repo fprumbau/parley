@@ -65,7 +65,6 @@ public:
     void setSynonym(const QString &entry) override;
 
 public Q_SLOTS:
-    void ignoreErrorButtonClicked();
     void setMode(Practice::AbstractFrontend::Mode mode) override;
     void showQuestion() override;
     void showSolution() override;
@@ -86,9 +85,9 @@ Q_SIGNALS:
     void ignoreErrorAction();
 
 private Q_SLOTS:
+    void ignoreErrorButtonClicked();
     void countAsCorrectButtonClicked();
     void countAsWrongButtonClicked();
-    void ignoreErrorButtonClicked();
     void updateBackground();
     void updateFontColors();
     void setTheme();
