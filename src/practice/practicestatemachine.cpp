@@ -38,14 +38,28 @@ PracticeStateMachine::PracticeStateMachine(AbstractFrontend *frontend, ParleyDoc
     connect(m_mode, &AbstractBackendMode::answerWrongRetry, this, &PracticeStateMachine::answerWrongRetry);
     connect(m_mode, &AbstractBackendMode::answerWrongShowSolution, this, &PracticeStateMachine::answerWrongShowSolution);
     connect(m_mode, &AbstractBackendMode::showSolution, this, &PracticeStateMachine::showSolution);
+
+    connect(m_frontend, &AbstractFrontend::ignoreErrorAction, this, &PracticeStateMachine::ignoreError);
 }
 
 void PracticeStateMachine::ignoreError()
 {
-    if (m_current) {
-        m_current->setShouldChangeGrades(false);
+    if (!m_current) {
+        return;
     }
-    // Optional: result state auf Correct setzen oder einfach fortfahren
+
+    // Note nicht ändern
+    m_current->setShouldChangeGrades(false);
+
+    // Als richtig behandeln, damit auch die Session-Statistik nicht leidet
+    m_frontend->setResultState(AbstractFrontend::AnswerCorrect);
+    m_frontend->setFeedbackState(AbstractFrontend::AnswerCorrect);
+
+    // Lösung zeigen und weiter
+    m_state = SolutionShown;
+    m_frontend->showSolution();
+
+    // Sofort die (nicht vorhandene) Bewertung abschließen und zur nächsten Vokabel
     gradeEntryAndContinue();
 }
 

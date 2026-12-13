@@ -303,11 +303,7 @@ void GuiFrontend::setFeedbackState(ResultState feedbackState)
 {
     m_feedbackState = feedbackState;
     m_modeWidget->setFeedbackState(feedbackState);
-    if (feedbackState == AnswerWrong) {
-        m_ui->ignoreErrorButton->setEnabled(true);
-    } else {
-        m_ui->ignoreErrorButton->setEnabled(false);
-    }
+    m_ui->ignoreErrorButton->setEnabled(feedbackState == AnswerWrong);
 }
 
 void GuiFrontend::ignoreErrorButtonClicked()
