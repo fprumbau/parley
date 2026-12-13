@@ -95,7 +95,7 @@ public:
     grade_t practiceModeDependentMaxGrade() const;
     grade_t practiceModeDependentMaxPreGrade() const;
 
-    void setShouldChangeGrades();
+    void setShouldChangeGrades(bool change);
 
 private:
     grade_t practiceModeDependentGrade(std::function<grade_t(KEduVocText)> gradeFunc, std::function<grade_t(grade_t, grade_t)> minMaxFunc) const;
