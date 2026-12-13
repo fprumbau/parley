@@ -48,18 +48,21 @@ void PracticeStateMachine::ignoreError()
         return;
     }
 
-    // Note nicht ändern
-    m_current->setShouldChangeGrades(false);
-
-    // Als richtig behandeln, damit auch die Session-Statistik nicht leidet
+    // Lösung zeigen und als richtig markieren
     m_frontend->setResultState(AbstractFrontend::AnswerCorrect);
     m_frontend->setFeedbackState(AbstractFrontend::AnswerCorrect);
-
-    // Lösung zeigen und weiter
     m_state = SolutionShown;
     m_frontend->showSolution();
 
-    // Sofort die (nicht vorhandene) Bewertung abschließen und zur nächsten Vokabel
+    // Statistik aktualisieren (optional), aber Note schützen
+    grade_t currentPreGrade = m_mode->currentPreGradeForEntry();
+    grade_t currentGrade = m_mode->currentGradeForEntry();
+    m_current->updateStatisticsRightAnswer(currentPreGrade, currentGrade);
+
+    // Flag *nach* dem Statistik-Update wieder zurücksetzen
+    m_current->setShouldChangeGrades(false);
+
+    // Jetzt gradeEntryAndContinue aufrufen – updateGrades wird übersprungen
     gradeEntryAndContinue();
 }
 
