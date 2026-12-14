@@ -48,24 +48,15 @@ void PracticeStateMachine::ignoreError()
         return;
     }
 
-    qDebug() << "ignoreError called"; // temporär zum Testen
-
+    // Lösung zeigen, damit der Nutzer den Fehler sieht
     m_frontend->setResultState(AbstractFrontend::AnswerCorrect);
     m_frontend->setFeedbackState(AbstractFrontend::AnswerCorrect);
-
     m_state = SolutionShown;
     m_frontend->showSolution();
 
-    // Statistik aktualisieren (setzt den Flag auf true)
-    grade_t currentPreGrade = m_mode->currentPreGradeForEntry();
-    grade_t currentGrade = m_mode->currentGradeForEntry();
-    m_current->updateStatisticsRightAnswer(currentPreGrade, currentGrade);
-
-    // Flag *danach* wieder auf false zwingen
-    m_current->setShouldChangeGrades(false);
-
-    // Jetzt die Bewertung abschließen – updateGrades wird übersprungen
-    gradeEntryAndContinue();
+    // Keine Statistik, keine Note, kein Übungsdatum, kein Count
+    // Einfach zur nächsten Vokabel – die aktuelle bleibt in der Session
+    nextEntry();
 }
 
 void PracticeStateMachine::createPracticeMode()
