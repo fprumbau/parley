@@ -46,70 +46,73 @@ grade_t Practice::AbstractBackendMode::currentGradeForEntry() const
     return m_current->entry()->translation(m_current->languageTo())->grade();
 }
 
-void Practice::AbstractBackendMode::updateGrades()
-{
-    KEduVocTranslation *translation = m_current->entry()->translation(m_current->languageTo());
-    // qDebug() << "Update Grades Default Implementation: " << m_frontend->resultState()
-    //         << " for " << translation->text()
-    //         << " grade: " << m_current->entry()->translation(m_current->languageTo())->grade();
-
-    translation->incPracticeCount();
-    translation->setPracticeDate(QDateTime::currentDateTime());
-
-    updateGrade(*translation, m_frontend->resultState() == AbstractFrontend::AnswerCorrect, m_current->statisticBadCount() == 0);
-
-    // qDebug() << "new grade: " << m_current->entry()->translation(m_current->languageTo())->grade();
-}
-
-// ----------------------------------------------------------------
-//                         protected methods
-
 void Practice::AbstractBackendMode::updateGrade(KEduVocText &text, bool isCorrectAnswer, bool hasNoPreviousBadAnswers)
 {
+    const quint32 RELEARN_MARKER = 7; // Marker im interval-Feld für „war Grade 7“
+
     if (isCorrectAnswer) {
         if (hasNoPreviousBadAnswers) {
             if (text.grade() == KV_NORM_GRADE) {
                 if (text.preGrade() == KV_NORM_GRADE) {
-                    // If the word was new and correct answer, then
-                    // set it to grade, pregrade 2, 0.  This is so
-                    // that the user doesn't have to go through all
-                    // the pregrade levels with words that s/he
-                    // already knows well.
+                    // Neue Vokabel, schon bekannt → direkt auf Grade 2
                     text.setPreGrade(KV_NORM_GRADE);
                     text.setGrade(KV_LEV2_GRADE);
                 } else if (text.preGrade() == KV_MAX_GRADE) {
-                    // If correct answer and last pregrade level, then
-                    // set new grade, pregrade to 1, 0.
-                    text.setPreGrade(KV_NORM_GRADE);
-                    text.setGrade(KV_LEV1_GRADE);
+                    // Pregrade-Zyklus abgeschlossen
+                    if (text.interval() == RELEARN_MARKER) {
+                        // War eine Wiederholung einer ausgelernten Vokabel → zurück auf 7
+                        text.setGrade(KV_MAX_GRADE);
+                        text.setPreGrade(KV_NORM_GRADE);
+                        text.setInterval(0);
+                    } else {
+                        // Normaler Abschluss → Grade 1
+                        text.setPreGrade(KV_NORM_GRADE);
+                        text.setGrade(KV_LEV1_GRADE);
+                    }
                 } else {
-                    // otherwise just increase the pregrade.
-                    text.setPreGrade(text.preGrade() + 1); // FIXME: Implement incPreGrade() in the library.
+                    // Pregrade weiter erhöhen
+                    text.setPreGrade(text.preGrade() + 1);
                 }
             } else {
-                // If grade was > 0 then just increase it.
+                // Normaler Grade-Aufstieg
                 text.incGrade();
             }
         }
     } else {
-        // Wrong answer
-        if (Prefs::lowerGradeOneStepOnError()) {
+        // Fehler
+        if (Prefs::insertPregradeCycleOnError() && text.grade() == KV_MAX_GRADE) {
+            // Ausgelernte Vokabel → Pregrade-Zyklus einschieben
+            text.setInterval(RELEARN_MARKER);
+            text.setGrade(KV_NORM_GRADE);
+            text.setPreGrade(KV_LEV1_GRADE);
+            text.incBadCount();
+        } else if (Prefs::insertPregradeCycleOnError()) {
+            // Option aktiv, aber noch nicht auf 7 → bisheriges Soft-Verhalten (eine Stufe runter)
             if (text.grade() > KV_NORM_GRADE) {
                 text.setGrade(text.grade() - 1);
             } else if (text.preGrade() > KV_NORM_GRADE) {
                 text.setPreGrade(text.preGrade() - 1);
             }
-            // else stay at 0
             text.incBadCount();
         } else {
-            // original full reset
+            // Original: kompletter Reset
             text.setPreGrade(KV_LEV1_GRADE);
             text.setGrade(KV_NORM_GRADE);
             text.incBadCount();
         }
     }
+}
 
-    // qDebug() << "new pregrade, grade: " << text.preGrade() << text.grade();
+// ----------------------------------------------------------------
+//                         protected methods
+void Practice::AbstractBackendMode::updateGrades()
+{
+    KEduVocTranslation *translation = m_current->entry()->translation(m_current->languageTo());
+
+    translation->incPracticeCount();
+    translation->setPracticeDate(QDateTime::currentDateTime());
+
+    updateGrade(*translation, m_frontend->resultState() == AbstractFrontend::AnswerCorrect, m_current->statisticBadCount() == 0);
 }
 
 #include "moc_abstractbackendmode.cpp"
